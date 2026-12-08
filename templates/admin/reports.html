@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block page_title %}Reports & CSV Export{% endblock %}
+
+{% block content %}
+<div class="eco-card p-4 p-md-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+        <div>
+            <h3 class="fw-bold text-success m-0"><i class="bi bi-file-earmark-spreadsheet-fill me-2"></i>Textile Waste Audit Reports</h3>
+            <p class="text-muted small m-0">Generate comprehensive database audit reports and download raw dataset in CSV format</p>
+        </div>
+        <a href="{{ url_for('admin.export_csv') }}" class="btn btn-eco-primary btn-lg shadow-sm">
+            <i class="bi bi-download me-2"></i> Export Database as CSV
+        </a>
+    </div>
+
+    <div class="row g-4 my-3">
+        <div class="col-md-4">
+            <div class="p-4 bg-light rounded-3 text-center border">
+                <div class="text-muted small">Total System Waste</div>
+                <div class="display-6 fw-bold text-dark my-1">{{ summary.total_waste_kg }} kg</div>
+                <div class="small text-success">{{ summary.total_submissions }} Submissions</div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="p-4 bg-light rounded-3 text-center border">
+                <div class="text-muted small">Total Diverted</div>
+                <div class="display-6 fw-bold text-success my-1">{{ summary.collected_kg }} kg</div>
+                <div class="small text-muted">Diverted from Landfills</div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="p-4 bg-light rounded-3 text-center border">
+                <div class="text-muted small">Pending Pickup Volume</div>
+                <div class="display-6 fw-bold text-warning my-1">{{ summary.pending_kg }} kg</div>
+                <div class="small text-muted">Awaiting Logistics</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4 pt-3 border-top">
+        <h5 class="fw-bold text-dark mb-3">CSV Report Data Fields Included:</h5>
+        <div class="row g-2 small text-muted">
+            <div class="col-md-3"><i class="bi bi-check-circle-fill text-success me-1"></i> Unique Waste ID</div>
+            <div class="col-md-3"><i class="bi bi-check-circle-fill text-success me-1"></i> User Account ID</div>
+            <div class="col-md-3"><i class="bi bi-check-circle-fill text-success me-1"></i> Waste Material Category</div>
+            <div class="col-md-3"><i class="bi bi-check-circle-fill text-success me-1"></i> Net Batch Weight (kg)</div>
+            <div class="col-md-3"><i class="bi bi-check-circle-fill text-success me-1"></i> Material Condition Grade</div>
+            <div class="col-md-3"><i class="bi bi-check-circle-fill text-success me-1"></i> District Location</div>
+            <div class="col-md-3"><i class="bi bi-check-circle-fill text-success me-1"></i> Lifecycle Status</div>
+            <div class="col-md-3"><i class="bi bi-check-circle-fill text-success me-1"></i> Matched Recycler Partner</div>
+            <div class="col-md-3"><i class="bi bi-check-circle-fill text-success me-1"></i> Processing Outcome</div>
+            <div class="col-md-3"><i class="bi bi-check-circle-fill text-success me-1"></i> Timestamp Submitted</div>
+        </div>
+    </div>
+</div>
+{% endblock %}

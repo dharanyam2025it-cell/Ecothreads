@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block public_content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="eco-card p-4 p-md-5 border-0 shadow-lg">
+                <div class="text-center mb-4">
+                    <div class="stat-icon-box icon-blue mx-auto mb-2">
+                        <i class="bi bi-building-add fs-3"></i>
+                    </div>
+                    <h3 class="fw-bold text-success">Recycler / NGO Registration</h3>
+                    <p class="text-muted small">Register your organization as Recycler, NGO, or Upcycling Unit</p>
+                    <div class="alert alert-info py-2 px-3 small rounded-3 mt-2 mb-0">
+                        <i class="bi bi-shield-check me-1"></i> Admin approval required before account activation.
+                    </div>
+                </div>
+
+                <form action="{{ url_for('auth.recycler_register') }}" method="POST">
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Organization Name</label>
+                            <input type="text" name="org_name" class="form-control form-control-lg rounded-3" placeholder="e.g., ABC Denim Recycling Unit" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Organization Type</label>
+                            <select name="org_type" class="form-select form-select-lg rounded-3" required>
+                                <option value="Recycler">Recycling Company</option>
+                                <option value="NGO">Clothing Donation NGO</option>
+                                <option value="Upcycling Unit">Upcycling Unit</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Work Email</label>
+                            <input type="email" name="email" class="form-control form-control-lg rounded-3" placeholder="org@recycling.com" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Phone Number</label>
+                            <input type="tel" name="phone" class="form-control form-control-lg rounded-3" placeholder="+91 9876543210" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Accepted Waste Types (Select All That Apply)</label>
+                        <div class="row g-2 p-3 bg-light rounded-3 border">
+                            <div class="col-6"><div class="form-check"><input class="form-check-input" type="checkbox" name="accepted_materials" value="Cotton Waste" id="cat1" checked><label class="form-check-label" for="cat1">Cotton Waste</label></div></div>
+                            <div class="col-6"><div class="form-check"><input class="form-check-input" type="checkbox" name="accepted_materials" value="Denim Waste" id="cat2" checked><label class="form-check-label" for="cat2">Denim Waste</label></div></div>
+                            <div class="col-6"><div class="form-check"><input class="form-check-input" type="checkbox" name="accepted_materials" value="Polyester Waste" id="cat3"><label class="form-check-label" for="cat3">Polyester Waste</label></div></div>
+                            <div class="col-6"><div class="form-check"><input class="form-check-input" type="checkbox" name="accepted_materials" value="Fabric Scraps" id="cat4" checked><label class="form-check-label" for="cat4">Fabric Scraps</label></div></div>
+                            <div class="col-6"><div class="form-check"><input class="form-check-input" type="checkbox" name="accepted_materials" value="Old Clothes" id="cat5" checked><label class="form-check-label" for="cat5">Old Clothes</label></div></div>
+                            <div class="col-6"><div class="form-check"><input class="form-check-input" type="checkbox" name="accepted_materials" value="Mixed Textile Waste" id="cat6"><label class="form-check-label" for="cat6">Mixed Textile Waste</label></div></div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Max Operational Capacity (kg/month)</label>
+                            <input type="number" name="max_capacity" class="form-control form-control-lg rounded-3" value="1000" min="50" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Facility Location / City</label>
+                            <select name="location" class="form-select form-select-lg rounded-3" required>
+                                <option value="Tiruppur">Tiruppur</option>
+                                <option value="Coimbatore">Coimbatore</option>
+                                <option value="Erode">Erode</option>
+                                <option value="Salem">Salem</option>
+                                <option value="Chennai">Chennai</option>
+                                <option value="Madurai">Madurai</option>
+                                <option value="Karur">Karur</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Password</label>
+                        <input type="password" name="password" class="form-control form-control-lg rounded-3" placeholder="••••••••" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-eco-primary btn-lg w-100 rounded-3 mb-3">
+                        <i class="bi bi-send-fill me-2"></i> Submit Application for Admin Approval
+                    </button>
+                </form>
+
+                <div class="text-center small">
+                    <span class="text-muted">Already approved?</span>
+                    <a href="{{ url_for('auth.login') }}" class="text-success fw-bold text-decoration-none ms-1">Log in here</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

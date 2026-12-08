@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block page_title %}User Management Directory{% endblock %}
+
+{% block content %}
+<div class="eco-card p-4">
+    <h4 class="fw-bold text-success mb-4"><i class="bi bi-people-fill me-2"></i>Registered Household & Garment Factory Users</h4>
+
+    {% if users %}
+    <div class="table-responsive">
+        <table class="table table-eco">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>User Type</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Location</th>
+                    <th>Reward Points</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for u in users %}
+                <tr>
+                    <td class="fw-bold text-dark">{{ u.name }}</td>
+                    <td><span class="badge bg-light text-dark border">{{ u.user_type or 'Household' }}</span></td>
+                    <td>{{ u.email }}</td>
+                    <td>{{ u.phone or 'N/A' }}</td>
+                    <td>{{ u.location or 'Tiruppur' }}</td>
+                    <td><span class="badge bg-success-subtle text-success fw-bold">{{ u.reward_points or 0 }} pts</span></td>
+                    <td><span class="badge bg-success">Active</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="text-center py-4 text-muted">No users registered yet.</div>
+    {% endif %}
+</div>
+{% endblock %}

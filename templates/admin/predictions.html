@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block page_title %}Smart Pickup Prediction & Regional Priority{% endblock %}
+
+{% block content %}
+<div class="eco-card mb-4 p-4 border-start border-primary border-5">
+    <div class="d-flex align-items-center gap-3">
+        <div class="bg-primary text-white p-3 rounded-circle fs-3">
+            <i class="bi bi-cpu-fill"></i>
+        </div>
+        <div>
+            <h4 class="fw-bold text-dark m-0">AI Logistics Route & Priority Engine</h4>
+            <p class="text-muted small m-0">Analyzes historical waste volume, submission frequency, pending pickup density, and geographical clustering to recommend regional pickup priorities.</p>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    {% for pred in predictions %}
+    <div class="col-md-6 col-lg-4">
+        <div class="eco-card h-100 p-4 border-top border-4 {% if pred.priority == 'HIGH' %}border-danger{% elif pred.priority == 'MEDIUM' %}border-warning{% else %}border-info{% endif %}">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold text-dark m-0">{{ pred.region }} District</h5>
+                <span class="badge {{ pred.badge_class }} fs-6">{{ pred.priority }} Priority</span>
+            </div>
+
+            <div class="row g-2 text-center my-3">
+                <div class="col-6">
+                    <div class="p-2 bg-light rounded-3">
+                        <div class="fs-5 fw-bold text-dark">{{ pred.pending_requests }}</div>
+                        <div class="text-muted small">Pending Pickups</div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="p-2 bg-light rounded-3">
+                        <div class="fs-5 fw-bold text-success">{{ pred.total_kg }} kg</div>
+                        <div class="text-muted small">Total Volume</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-3 bg-light rounded-3 small">
+                <div class="fw-bold text-dark mb-1"><i class="bi bi-robot me-1 text-primary"></i>AI Recommendation:</div>
+                <div class="text-secondary leading-normal">{{ pred.recommendation }}</div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="alert alert-secondary small text-muted text-center mt-4 rounded-3">
+    <i class="bi bi-info-circle me-1"></i> Data-driven predictive recommendation based on real-time database parameters.
+</div>
+{% endblock %}

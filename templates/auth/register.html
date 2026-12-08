@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block public_content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="eco-card p-4 p-md-5 border-0 shadow-lg">
+                <div class="text-center mb-4">
+                    <div class="stat-icon-box icon-emerald mx-auto mb-2">
+                        <i class="bi bi-person-plus-fill fs-3"></i>
+                    </div>
+                    <h3 class="fw-bold text-success">User Registration</h3>
+                    <p class="text-muted small">Register as Household or Textile/Garment Manufacturing Company</p>
+                </div>
+
+                <form action="{{ url_for('auth.register') }}" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">User Type</label>
+                        <select name="user_type" class="form-select form-select-lg rounded-3" required>
+                            <option value="Household">Household</option>
+                            <option value="Textile/Garment Company">Textile / Garment Company</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Full Name / Company Name</label>
+                        <input type="text" name="name" class="form-control form-control-lg rounded-3" placeholder="e.g., Dharanya M / Apex Garments" required>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Email Address</label>
+                            <input type="email" name="email" class="form-control form-control-lg rounded-3" placeholder="name@domain.com" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Phone Number</label>
+                            <input type="tel" name="phone" class="form-control form-control-lg rounded-3" placeholder="+91 9876543210" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Location / District</label>
+                        <select name="location" class="form-select form-select-lg rounded-3" required>
+                            <option value="Tiruppur">Tiruppur</option>
+                            <option value="Coimbatore">Coimbatore</option>
+                            <option value="Erode">Erode</option>
+                            <option value="Salem">Salem</option>
+                            <option value="Chennai">Chennai</option>
+                            <option value="Madurai">Madurai</option>
+                            <option value="Karur">Karur</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Password</label>
+                        <input type="password" name="password" class="form-control form-control-lg rounded-3" placeholder="••••••••" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-eco-primary btn-lg w-100 rounded-3 mb-3">
+                        <i class="bi bi-check-circle-fill me-2"></i> Register Account
+                    </button>
+                </form>
+
+                <div class="text-center small">
+                    <span class="text-muted">Already registered?</span>
+                    <a href="{{ url_for('auth.login') }}" class="text-success fw-bold text-decoration-none ms-1">Log in here</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

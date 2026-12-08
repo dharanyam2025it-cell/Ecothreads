@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block page_title %}{% if session.get('user_type') == 'NGO' %}Clothing NGO Portal{% elif session.get('user_type') == 'Upcycling Unit' %}Upcycling Studio Portal{% else %}Recycler Partner Portal{% endif %}{% endblock %}
+
+{% block content %}
+<div class="row g-4 mb-4">
+    <div class="col-xl-3 col-md-6">
+        <div class="eco-card d-flex align-items-center gap-3">
+            <div class="stat-icon-box icon-emerald">
+                <i class="bi bi-box-seam-fill"></i>
+            </div>
+            <div>
+                <div class="stat-value">{{ available_count }}</div>
+                <div class="stat-label">Matched Waste Batches</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+        <div class="eco-card d-flex align-items-center gap-3">
+            <div class="stat-icon-box icon-amber">
+                <i class="bi bi-clock-history"></i>
+            </div>
+            <div>
+                <div class="stat-value">{{ pending_count }}</div>
+                <div class="stat-label">Pending Requests</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+        <div class="eco-card d-flex align-items-center gap-3">
+            <div class="stat-icon-box icon-blue">
+                <i class="bi bi-calendar-check"></i>
+            </div>
+            <div>
+                <div class="stat-value">{{ scheduled_count }}</div>
+                <div class="stat-label">Scheduled Pickups</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+        <div class="eco-card d-flex align-items-center gap-3">
+            <div class="stat-icon-box icon-purple">
+                <i class="bi bi-check-circle-fill"></i>
+            </div>
+            <div>
+                <div class="stat-value">{{ completed_count }}</div>
+                <div class="stat-label">Completed Pickups</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Matched Waste Submissions Table -->
+    <div class="col-lg-8">
+        <div class="eco-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold text-success m-0"><i class="bi bi-cpu-fill me-2"></i>AI Matched Waste Submissions</h5>
+                <a href="{{ url_for('recycler.available_waste') }}" class="btn btn-eco-primary btn-sm">View Full Marketplace</a>
+            </div>
+
+            {% if matched_waste %}
+            <div class="table-responsive">
+                <table class="table table-eco">
+                    <thead>
+                        <tr>
+                            <th>Waste ID</th>
+                            <th>Category</th>
+                            <th>Weight</th>
+                            <th>Condition</th>
+                            <th>Location</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for sub in matched_waste %}
+                        <tr>
+                            <td class="fw-bold text-dark">{{ sub.waste_id }}</td>
+                            <td>{{ sub.category }}</td>
+                            <td>{{ sub.weight }} kg</td>
+                            <td><span class="badge bg-light text-dark border">{{ sub.condition }}</span></td>
+                            <td>{{ sub.location }}</td>
+                            <td>
+                                {% if sub.status in ['Submitted', 'Recycler Matched'] %}
+                                <form action="{{ url_for('recycler.accept_pickup', waste_id=sub.waste_id) }}" method="POST">
+                                    <button type="submit" class="btn btn-sm btn-eco-primary">
+                                        <i class="bi bi-hand-thumbs-up-fill me-1"></i> Accept Request
+                                    </button>
+                                </form>
+                                {% else %}
+                                <span class="badge bg-secondary">{{ sub.status }}</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="text-center py-4 text-muted">
+                <i class="bi bi-inbox fs-1 opacity-50 mb-2"></i>
+                <p>No new matched waste submissions currently available.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="eco-card p-4">
+            <h5 class="fw-bold text-dark mb-3"><i class="bi bi-building me-2 text-success"></i>Organization Specs</h5>
+            <ul class="list-group list-group-flush small">
+                <li class="list-group-item px-0 d-flex justify-content-between">
+                    <span class="text-muted">Org Name:</span>
+                    <span class="fw-bold text-dark">{{ recycler.name }}</span>
+                </li>
+                <li class="list-group-item px-0 d-flex justify-content-between">
+                    <span class="text-muted">Type:</span>
+                    <span class="badge bg-info-subtle text-info fw-bold">{{ recycler.org_type or 'Recycler' }}</span>
+                </li>
+                <li class="list-group-item px-0 d-flex justify-content-between">
+                    <span class="text-muted">Location:</span>
+                    <span class="fw-bold text-dark">{{ recycler.location }}</span>
+                </li>
+                <li class="list-group-item px-0 d-flex justify-content-between">
+                    <span class="text-muted">Max Capacity:</span>
+                    <span class="fw-bold text-dark">{{ recycler.max_capacity or 1000 }} kg/mo</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

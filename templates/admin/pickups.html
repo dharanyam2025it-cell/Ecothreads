@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block page_title %}Global Pickup Tracker{% endblock %}
+
+{% block content %}
+<div class="eco-card p-4">
+    <h4 class="fw-bold text-success mb-4"><i class="bi bi-truck-flatbed me-2"></i>Global System Pickup Tracker</h4>
+
+    {% if pickups %}
+    <div class="table-responsive">
+        <table class="table table-eco">
+            <thead>
+                <tr>
+                    <th>Waste ID</th>
+                    <th>User</th>
+                    <th>Recycler Partner</th>
+                    <th>Location</th>
+                    <th>Weight</th>
+                    <th>Status</th>
+                    <th>Pickup Date</th>
+                    <th>Outcome</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in pickups %}
+                {% set p = item.pickup %}
+                {% set w = item.waste %}
+                {% set u = item.user %}
+                <tr>
+                    <td class="fw-bold text-dark">{{ p.waste_id }}</td>
+                    <td>
+                        <div class="fw-semibold">{{ u.name if u else 'User' }}</div>
+                        <div class="small text-muted">{{ u.user_type if u else '' }}</div>
+                    </td>
+                    <td><span class="fw-semibold text-primary">{{ p.recycler_name }}</span></td>
+                    <td>{{ w.location if w else 'Tiruppur' }}</td>
+                    <td>{{ w.weight if w else '' }} kg</td>
+                    <td><span class="badge badge-eco badge-success">{{ p.status }}</span></td>
+                    <td>{{ p.scheduled_date or 'TBD' }}</td>
+                    <td><span class="badge bg-success-subtle text-success">{{ p.processing_type or 'Pending' }}</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="text-center py-4 text-muted">No pickup requests logged.</div>
+    {% endif %}
+</div>
+{% endblock %}

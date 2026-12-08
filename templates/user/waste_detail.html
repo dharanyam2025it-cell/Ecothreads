@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+
+{% block page_title %}Waste Tracking & AI Match Details{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <!-- Status Stepper Bar -->
+    <div class="col-12">
+        <div class="eco-card p-4">
+            <h5 class="fw-bold text-success mb-4"><i class="bi bi-geo-alt-fill me-2"></i>Pickup Progress Stepper: {{ waste.waste_id }}</h5>
+            
+            <div class="stepper-wrapper">
+                <div class="step-item completed">
+                    <div class="step-circle"><i class="bi bi-check-lg"></i></div>
+                    <div class="step-label">Submitted</div>
+                </div>
+
+                <div class="step-item {% if waste.status in ['Recycler Matched', 'Pickup Accepted', 'Pickup Scheduled', 'Collected', 'Processed'] %}completed{% else %}active{% endif %}">
+                    <div class="step-circle"><i class="bi bi-cpu"></i></div>
+                    <div class="step-label">Recycler Matched</div>
+                </div>
+
+                <div class="step-item {% if waste.status in ['Pickup Accepted', 'Pickup Scheduled', 'Collected', 'Processed'] %}completed{% elif waste.status == 'Recycler Matched' %}active{% endif %}">
+                    <div class="step-circle"><i class="bi bi-hand-thumbs-up"></i></div>
+                    <div class="step-label">Accepted</div>
+                </div>
+
+                <div class="step-item {% if waste.status in ['Pickup Scheduled', 'Collected', 'Processed'] %}completed{% elif waste.status == 'Pickup Accepted' %}active{% endif %}">
+                    <div class="step-circle"><i class="bi bi-calendar-event"></i></div>
+                    <div class="step-label">Scheduled</div>
+                </div>
+
+                <div class="step-item {% if waste.status in ['Collected', 'Processed'] %}completed{% elif waste.status == 'Pickup Scheduled' %}active{% endif %}">
+                    <div class="step-circle"><i class="bi bi-truck"></i></div>
+                    <div class="step-label">Collected</div>
+                </div>
+
+                <div class="step-item {% if waste.status == 'Processed' %}completed{% endif %}">
+                    <div class="step-circle"><i class="bi bi-recycle"></i></div>
+                    <div class="step-label">Processed</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Waste Submission Overview -->
+    <div class="col-lg-5">
+        <div class="eco-card h-100">
+            <h5 class="fw-bold text-dark border-bottom pb-3 mb-3"><i class="bi bi-box-seam me-2 text-success"></i>Waste Specifications</h5>
+
+            <div class="mb-3 text-center bg-light p-3 rounded-3">
+                <img src="{{ waste.image_url }}" alt="Textile Waste" class="img-fluid rounded-3 shadow-sm mb-2" style="max-height: 200px; object-fit: cover;">
+                <div class="fw-bold text-success fs-5">{{ waste.waste_id }}</div>
+                <div class="text-muted small">{{ waste.created_at.strftime('%d %B %Y, %I:%M %p') if waste.created_at else '' }}</div>
+            </div>
+
+            <ul class="list-group list-group-flush small">
+                <li class="list-group-item d-flex justify-content-between px-0">
+                    <span class="text-muted">Waste Category</span>
+                    <span class="fw-bold text-dark">{{ waste.category }}</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between px-0">
+                    <span class="text-muted">Weight (kg)</span>
+                    <span class="fw-bold text-dark">{{ waste.weight }} kg</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between px-0">
+                    <span class="text-muted">Quantity</span>
+                    <span class="fw-bold text-dark">{{ waste.quantity }} batch(es)</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between px-0">
+                    <span class="text-muted">Condition</span>
+                    <span class="badge bg-light text-dark border">{{ waste.condition }}</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between px-0">
+                    <span class="text-muted">Pickup Location</span>
+                    <span class="fw-bold text-dark">{{ waste.location }}</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between px-0">
+                    <span class="text-muted">Current Status</span>
+                    <span class="badge badge-eco badge-success">{{ waste.status }}</span>
+                </li>
+                {% if waste.processing_type %}
+                <li class="list-group-item d-flex justify-content-between px-0 bg-success-subtle p-2 rounded mt-2">
+                    <span class="fw-bold text-success">Final Outcome</span>
+                    <span class="fw-bold text-success"><i class="bi bi-check-circle-fill me-1"></i> {{ waste.processing_type }}</span>
+                </li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+
+    <!-- AI Recycler Recommendation Breakdown -->
+    <div class="col-lg-7">
+        <div class="eco-card h-100">
+            <div class="d-flex align-items-center justify-content-between border-bottom pb-3 mb-3">
+                <h5 class="fw-bold text-success m-0"><i class="bi bi-cpu-fill me-2"></i>AI Recycler & NGO Matching Output</h5>
+                <span class="ai-badge">Top 3 Recommendations</span>
+            </div>
+
+            {% if waste.ai_recommendations %}
+                <div class="d-flex flex-column gap-3">
+                    {% for rec in waste.ai_recommendations %}
+                    <div class="p-3 rounded-3 border {% if loop.first %}border-success bg-success-subtle bg-opacity-10{% else %}bg-light{% endif %}">
+                        <div class="d-flex align-items-center justify-content-between mb-2">
+                            <div>
+                                <h6 class="fw-bold text-dark m-0">{{ rec.name }}</h6>
+                                <span class="badge bg-secondary-subtle text-secondary small">{{ rec.org_type }} • {{ rec.location }} (~{{ rec.distance_km }} km)</span>
+                            </div>
+                            <div class="text-end">
+                                <span class="fs-4 fw-bold {% if loop.first %}text-success{% else %}text-secondary{% endif %}">{{ rec.match_score }}%</span>
+                                <div class="small text-muted">Match Score</div>
+                            </div>
+                        </div>
+
+                        <div class="small mt-2">
+                            <span class="fw-semibold text-dark">Matching Rationale:</span>
+                            <ul class="mb-0 ps-3 text-muted mt-1">
+                                {% for reason in rec.reasons %}
+                                <li>{{ reason }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="text-center py-4 text-muted">
+                    <i class="bi bi-cpu fs-1 opacity-50 mb-2"></i>
+                    <p>AI Matching algorithm is searching for available recyclers...</p>
+                </div>
+            {% endif %}
+
+            {% if pickup and pickup.scheduled_date %}
+            <div class="mt-4 p-3 bg-primary bg-opacity-10 border border-primary border-opacity-25 rounded-3">
+                <h6 class="fw-bold text-primary mb-2"><i class="bi bi-calendar-check me-2"></i>Scheduled Pickup Details</h6>
+                <div class="small">
+                    <div><b>Assigned Partner:</b> {{ pickup.recycler_name }}</div>
+                    <div><b>Scheduled Date:</b> {{ pickup.scheduled_date }}</div>
+                    {% if pickup.notes %}<div><b>Notes:</b> {{ pickup.notes }}</div>{% endif %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

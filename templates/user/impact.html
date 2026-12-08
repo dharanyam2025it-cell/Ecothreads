@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block page_title %}My Environmental Impact{% endblock %}
+
+{% block content %}
+<div class="row g-4 mb-4">
+    <div class="col-xl-3 col-md-6">
+        <div class="eco-card p-4 text-center">
+            <div class="stat-icon-box icon-emerald mx-auto mb-2">
+                <i class="bi bi-shield-check fs-2"></i>
+            </div>
+            <h2 class="fw-bold text-success m-0">{{ total_kg }} kg</h2>
+            <div class="text-muted small">Total Waste Diverted</div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+        <div class="eco-card p-4 text-center">
+            <div class="stat-icon-box icon-blue mx-auto mb-2">
+                <i class="bi bi-recycle fs-2"></i>
+            </div>
+            <h2 class="fw-bold text-primary m-0">{{ recycled_kg }} kg</h2>
+            <div class="text-muted small">Sent for Recycling</div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+        <div class="eco-card p-4 text-center">
+            <div class="stat-icon-box icon-amber mx-auto mb-2">
+                <i class="bi bi-arrow-repeat fs-2"></i>
+            </div>
+            <h2 class="fw-bold text-warning m-0">{{ reused_kg }} kg</h2>
+            <div class="text-muted small">Sent for NGO Reuse</div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+        <div class="eco-card p-4 text-center">
+            <div class="stat-icon-box icon-purple mx-auto mb-2">
+                <i class="bi bi-tools fs-2"></i>
+            </div>
+            <h2 class="fw-bold text-purple m-0">{{ repaired_kg }} kg</h2>
+            <div class="text-muted small">Sent for Upcycle / Repair</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="eco-card p-4 border-start border-success border-5">
+            <div class="d-flex align-items-center gap-3">
+                <div class="bg-success text-white p-3 rounded-circle fs-3">
+                    <i class="bi bi-cloud-arrow-down-fill"></i>
+                </div>
+                <div>
+                    <h3 class="fw-bold text-dark m-0">{{ co2_saved }} kg</h3>
+                    <div class="text-success fw-semibold">CO₂ Emissions Prevented</div>
+                    <p class="text-muted small m-0 mt-1">Based on global textile LCA factors (~3.6 kg CO₂e saved per kg diverted textile).</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="eco-card p-4 border-start border-info border-5">
+            <div class="d-flex align-items-center gap-3">
+                <div class="bg-info text-white p-3 rounded-circle fs-3">
+                    <i class="bi bi-droplet-fill"></i>
+                </div>
+                <div>
+                    <h3 class="fw-bold text-dark m-0">{{ "{:,}".format(water_saved) }} L</h3>
+                    <div class="text-info fw-semibold">Freshwater Saved</div>
+                    <p class="text-muted small m-0 mt-1">Saves freshwater equivalent by offsetting virgin cotton & synthetic fiber production.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

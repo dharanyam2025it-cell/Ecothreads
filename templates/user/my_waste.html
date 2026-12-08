@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block page_title %}My Waste Submissions{% endblock %}
+
+{% block content %}
+<div class="eco-card p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h4 class="fw-bold text-success m-0">My Textile Waste Batches</h4>
+            <p class="text-muted small m-0">Track pickup status and AI recycler matches for all your submissions</p>
+        </div>
+        <a href="{{ url_for('user.submit_waste') }}" class="btn btn-eco-primary btn-sm">
+            <i class="bi bi-plus-circle me-1"></i> Submit Waste
+        </a>
+    </div>
+
+    {% if submissions %}
+    <div class="table-responsive">
+        <table class="table table-eco">
+            <thead>
+                <tr>
+                    <th>Waste ID</th>
+                    <th>Category</th>
+                    <th>Weight</th>
+                    <th>Condition</th>
+                    <th>Location</th>
+                    <th>Submitted Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for sub in submissions %}
+                <tr>
+                    <td class="fw-bold text-dark">{{ sub.waste_id }}</td>
+                    <td><span class="fw-semibold">{{ sub.category }}</span></td>
+                    <td>{{ sub.weight }} kg</td>
+                    <td><span class="badge bg-light text-dark border">{{ sub.condition }}</span></td>
+                    <td>{{ sub.location }}</td>
+                    <td>{{ sub.created_at.strftime('%d %b %Y') if sub.created_at else '' }}</td>
+                    <td>
+                        {% if sub.status == 'Submitted' %}<span class="badge badge-eco badge-submitted">Submitted</span>
+                        {% elif sub.status == 'Recycler Matched' %}<span class="badge badge-eco badge-matched">AI Matched</span>
+                        {% elif sub.status == 'Pickup Scheduled' %}<span class="badge badge-eco badge-scheduled">Scheduled</span>
+                        {% elif sub.status == 'Collected' %}<span class="badge badge-eco badge-collected">Collected</span>
+                        {% elif sub.status == 'Processed' %}<span class="badge badge-eco badge-processed">Processed</span>
+                        {% else %}<span class="badge badge-eco badge-pending">{{ sub.status }}</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{{ url_for('user.waste_detail', waste_id=sub.waste_id) }}" class="btn btn-sm btn-outline-success">
+                            View Details <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+        <i class="bi bi-box-seam fs-1 text-muted opacity-50 mb-2"></i>
+        <h5>No Submissions Found</h5>
+        <p class="text-muted small">You haven't submitted any textile waste yet.</p>
+        <a href="{{ url_for('user.submit_waste') }}" class="btn btn-eco-primary">Submit First Waste Batch</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

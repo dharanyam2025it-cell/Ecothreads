@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block page_title %}Submit Textile Waste{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="eco-card border-0 shadow-sm p-4 p-md-5">
+            <div class="d-flex align-items-center gap-3 mb-4 border-bottom pb-3">
+                <div class="stat-icon-box icon-emerald">
+                    <i class="bi bi-box-seam-fill"></i>
+                </div>
+                <div>
+                    <h3 class="fw-bold text-success m-0">Submit Textile Waste Batch</h3>
+                    <p class="text-muted small m-0">Submit bulk textile waste for AI Recycler Matching & Doorstep Pickup</p>
+                </div>
+            </div>
+
+            <div class="alert alert-success bg-success-subtle border-0 rounded-3 small mb-4">
+                <i class="bi bi-lightbulb-fill me-2 text-success"></i> <b>Bulk Submission Enabled:</b> You can submit textile waste in weight batches (kg). You do <b>NOT</b> need to upload individual dress images separately!
+            </div>
+
+            <form action="{{ url_for('user.submit_waste') }}" method="POST" enctype="multipart/form-data">
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Waste Category</label>
+                        <select name="category" class="form-select form-select-lg rounded-3" required>
+                            <option value="Cotton Waste">Cotton Waste</option>
+                            <option value="Denim Waste">Denim Waste</option>
+                            <option value="Polyester Waste">Polyester Waste</option>
+                            <option value="Fabric Scraps">Fabric Scraps</option>
+                            <option value="Old Clothes">Old Clothes</option>
+                            <option value="Mixed Textile Waste">Mixed Textile Waste</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Approximate Weight (kg)</label>
+                        <input type="number" step="0.1" name="weight" class="form-control form-control-lg rounded-3" placeholder="e.g. 5.0" min="0.5" required>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Estimated Quantity (Items/Bags)</label>
+                        <input type="number" name="quantity" class="form-control form-control-lg rounded-3" value="1" min="1" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Material Condition</label>
+                        <select name="condition" class="form-select form-select-lg rounded-3" required>
+                            <option value="Good">Good (Reusable / Donation quality)</option>
+                            <option value="Slightly Damaged">Slightly Damaged (Needs repair)</option>
+                            <option value="Damaged">Damaged (Recycling fiber grade)</option>
+                            <option value="Mixed">Mixed Quality</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Pickup Location / City</label>
+                        <select name="location" class="form-select form-select-lg rounded-3" required>
+                            <option value="Tiruppur">Tiruppur</option>
+                            <option value="Coimbatore">Coimbatore</option>
+                            <option value="Erode">Erode</option>
+                            <option value="Salem">Salem</option>
+                            <option value="Chennai">Chennai</option>
+                            <option value="Madurai">Madurai</option>
+                            <option value="Karur">Karur</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Optional Batch Photo</label>
+                        <input type="file" name="image" class="form-control form-control-lg rounded-3" accept="image/*">
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Description / Notes</label>
+                    <textarea name="description" class="form-control rounded-3" rows="3" placeholder="Describe textile origin, fabric blend, or special pickup instructions..."></textarea>
+                </div>
+
+                <div class="d-flex gap-3">
+                    <button type="submit" class="btn btn-eco-primary btn-lg flex-grow-1 rounded-3">
+                        <i class="bi bi-cpu-fill me-2"></i> Submit Waste & Run AI Matching
+                    </button>
+                    <a href="{{ url_for('user.dashboard') }}" class="btn btn-outline-secondary btn-lg rounded-3">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

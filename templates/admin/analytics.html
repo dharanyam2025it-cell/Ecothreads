@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block page_title %}AI Waste Analytics & Intelligence{% endblock %}
+
+{% block content %}
+<!-- AI Natural Language Insights Box -->
+<div class="eco-card mb-4 border-2 border-success bg-success-subtle bg-opacity-10 p-4">
+    <h5 class="fw-bold text-success mb-3"><i class="bi bi-cpu-fill me-2"></i>AI Automated Waste Insights</h5>
+    <div class="row g-3">
+        {% for insight in analytics_data.insights %}
+        <div class="col-md-6">
+            <div class="p-3 bg-white rounded-3 shadow-sm border border-success border-opacity-25 h-100">
+                <div class="text-dark small">{{ insight | safe }}</div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Charts Grid -->
+<div class="row g-4 mb-4">
+    <!-- Monthly Trend Line Chart -->
+    <div class="col-lg-6">
+        <div class="eco-card p-4 h-100">
+            <h5 class="fw-bold text-dark mb-3"><i class="bi bi-graph-up-arrow text-success me-2"></i>1. Monthly Waste Generation Trend</h5>
+            <canvas id="trendChart" height="220"></canvas>
+        </div>
+    </div>
+
+    <!-- Waste Category Bar Chart -->
+    <div class="col-lg-6">
+        <div class="eco-card p-4 h-100">
+            <h5 class="fw-bold text-dark mb-3"><i class="bi bi-bar-chart-fill text-success me-2"></i>2. Waste Volume by Category (kg)</h5>
+            <canvas id="categoryChart" height="220"></canvas>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Reuse / Repair / Recycle Doughnut Chart -->
+    <div class="col-lg-6">
+        <div class="eco-card p-4 h-100">
+            <h5 class="fw-bold text-dark mb-3"><i class="bi bi-pie-chart-fill text-success me-2"></i>3. Circular Processing Split (Reuse / Repair / Recycle)</h5>
+            <canvas id="processingChart" height="220"></canvas>
+        </div>
+    </div>
+
+    <!-- Location-wise Waste Bar Chart -->
+    <div class="col-lg-6">
+        <div class="eco-card p-4 h-100">
+            <h5 class="fw-bold text-dark mb-3"><i class="bi bi-geo-alt-fill text-success me-2"></i>4. Location-wise Textile Waste Volume (kg)</h5>
+            <canvas id="locationChart" height="220"></canvas>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const analyticsData = {{ analytics_data | tojson }};
+        initEcoCharts(analyticsData);
+    });
+</script>
+{% endblock %}

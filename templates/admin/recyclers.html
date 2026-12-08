@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block page_title %}Recycler & NGO Organization Management{% endblock %}
+
+{% block content %}
+<div class="eco-card p-4">
+    <h4 class="fw-bold text-success mb-4"><i class="bi bi-building-gear me-2"></i>Recycler, Upcycler & NGO Partners</h4>
+
+    {% if recyclers %}
+    <div class="table-responsive">
+        <table class="table table-eco">
+            <thead>
+                <tr>
+                    <th>Organization Name</th>
+                    <th>Org Type</th>
+                    <th>Email / Phone</th>
+                    <th>Accepted Materials</th>
+                    <th>Max Capacity</th>
+                    <th>Location</th>
+                    <th>Approval Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in recyclers %}
+                <tr>
+                    <td class="fw-bold text-dark">{{ r.name }}</td>
+                    <td><span class="badge bg-info-subtle text-info fw-bold">{{ r.org_type or 'Recycler' }}</span></td>
+                    <td>
+                        <div>{{ r.email }}</div>
+                        <div class="small text-muted">{{ r.phone }}</div>
+                    </td>
+                    <td class="small">
+                        {% if r.accepted_materials %}
+                            {% for mat in r.accepted_materials %}
+                            <span class="badge bg-light text-dark border me-1 mb-1">{{ mat }}</span>
+                            {% endfor %}
+                        {% else %}
+                            All Textiles
+                        {% endif %}
+                    </td>
+                    <td>{{ r.max_capacity or 1000 }} kg/mo</td>
+                    <td>{{ r.location }}</td>
+                    <td>
+                        {% if r.status == 'pending' %}
+                        <span class="badge bg-warning text-dark">Pending Approval</span>
+                        {% elif r.status in ['approved', 'active'] %}
+                        <span class="badge bg-success">Approved / Active</span>
+                        {% else %}
+                        <span class="badge bg-danger">Deactivated</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if r.status == 'pending' %}
+                        <form action="{{ url_for('admin.approve_recycler', user_id=r._id) }}" method="POST" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-success">
+                                <i class="bi bi-check-circle-fill me-1"></i> Approve
+                            </button>
+                        </form>
+                        {% elif r.status in ['approved', 'active'] %}
+                        <form action="{{ url_for('admin.deactivate_recycler', user_id=r._id) }}" method="POST" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                                Deactivate
+                            </button>
+                        </form>
+                        {% else %}
+                        <form action="{{ url_for('admin.approve_recycler', user_id=r._id) }}" method="POST" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-outline-success">
+                                Re-Activate
+                            </button>
+                        </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="text-center py-4 text-muted">No recycler applications registered.</div>
+    {% endif %}
+</div>
+{% endblock %}

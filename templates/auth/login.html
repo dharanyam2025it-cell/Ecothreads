@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block public_content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="eco-card p-4 p-md-5 border-0 shadow-lg">
+                <div class="text-center mb-4">
+                    <div class="stat-icon-box icon-emerald mx-auto mb-2">
+                        <i class="bi bi-person-lock fs-3"></i>
+                    </div>
+                    <h3 class="fw-bold text-success">User & Recycler Login</h3>
+                    <p class="text-muted small">Enter your registered email and password</p>
+                </div>
+
+                <form action="{{ url_for('auth.login') }}" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Email Address</label>
+                        <input type="email" name="email" class="form-control form-control-lg rounded-3"
+                            placeholder="name@example.com" required>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between">
+                            <label class="form-label fw-semibold">Password</label>
+                        </div>
+                        <input type="password" name="password" class="form-control form-control-lg rounded-3"
+                            placeholder="••••••••" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-eco-primary btn-lg w-100 rounded-3 mb-3">
+                        <i class="bi bi-box-arrow-in-right me-2"></i> Log In
+                    </button>
+                </form>
+
+                <hr class="my-4">
+
+                <div class="text-center small">
+                    <span class="text-muted">Don't have an account?</span>
+                    <div class="d-flex justify-content-center gap-3 mt-2">
+                        <a href="{{ url_for('auth.register') }}"
+                            class="text-success fw-bold text-decoration-none">Register Household/Company</a>
+                        <span>•</span>
+                        <a href="{{ url_for('auth.recycler_register') }}"
+                            class="text-success fw-bold text-decoration-none">Recycler/NGO Register</a>
+                    </div>
+                </div>
+
+                <div class="mt-4 pt-2 text-center border-top">
+                    <a href="{{ url_for('auth.admin_login') }}" class="text-muted small text-decoration-none">
+                        <i class="bi bi-shield-lock me-1"></i> System Administrator Login
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,234 @@
+{% extends "base.html" %}
+
+{% block public_content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container py-5">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+                <span class="badge bg-success-subtle text-success border border-success border-opacity-25 px-3 py-2 rounded-pill fw-semibold mb-3">
+                    <i class="bi bi-sparkles me-1"></i> AI-Powered Circular Textile Platform
+                </span>
+                <h1 class="display-3 fw-bold mb-3 lh-sm">
+                    EcoThreads
+                </h1>
+                <p class="fs-4 text-emerald-light mb-4 opacity-90 fw-light">
+                    Smart Textile Waste Management System
+                </p>
+                <p class="fs-6 opacity-75 mb-4 text-white-50 leading-relaxed" style="max-width: 600px;">
+                    Connecting Households, Garment Manufacturers, Recyclers, and NGOs. Eliminate textile landfill waste through intelligent AI recycler matching, smart logistics predictions, and rewarded circular recycling.
+                </p>
+                <div class="d-flex flex-wrap gap-3 pt-2">
+                    <a href="{{ url_for('auth.register') }}" class="btn btn-eco-primary btn-lg rounded-pill px-4 py-3 shadow">
+                        <i class="bi bi-box-arrow-in-right me-2"></i> Get Started Free
+                    </a>
+                    <a href="{{ url_for('auth.recycler_register') }}" class="btn btn-outline-light btn-lg rounded-pill px-4 py-3">
+                        <i class="bi bi-building me-2"></i> Join as Recycler/NGO
+                    </a>
+                    <a href="{{ url_for('auth.admin_login') }}" class="btn btn-link text-white text-decoration-none opacity-75 d-flex align-items-center">
+                        <i class="bi bi-shield-lock me-1"></i> Admin Portal
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="bg-white bg-opacity-10 p-4 rounded-4 backdrop-blur border border-white border-opacity-20 shadow-lg">
+                    <div class="d-flex align-items-center gap-3 mb-4">
+                        <div class="bg-success text-white p-3 rounded-circle fs-4">
+                            <i class="bi bi-cpu-fill"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-bold m-0 text-white">AI Matching Engine</h5>
+                            <span class="text-white-50 small">Live Match Scoring Demo</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-dark bg-opacity-50 p-3 rounded-3 mb-3 text-white">
+                        <div class="d-flex justify-content-between small text-white-50 mb-1">
+                            <span>Batch ID: ETW-2026-00125</span>
+                            <span class="text-success fw-bold">94% Match</span>
+                        </div>
+                        <div class="fw-bold">5.0 kg Denim Waste • Tiruppur</div>
+                        <div class="small text-white-50 mt-1"><i class="bi bi-check-circle-fill text-success me-1"></i> Recommended: ABC Denim Fiber Recycling Unit</div>
+                    </div>
+                    
+                    <div class="bg-dark bg-opacity-50 p-3 rounded-3 text-white">
+                        <div class="d-flex justify-content-between small text-white-50 mb-1">
+                            <span>Regional Logistics</span>
+                            <span class="text-warning fw-bold">HIGH Priority</span>
+                        </div>
+                        <div class="fw-bold">Tiruppur Hub</div>
+                        <div class="small text-white-50 mt-1"><i class="bi bi-info-circle me-1"></i> AI suggests pickup route optimization for 48.5 kg pending batch.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- The Problem Section -->
+<section id="about" class="py-5 bg-white">
+    <div class="container py-4">
+        <div class="text-center max-w-700 mx-auto mb-5">
+            <span class="text-success fw-bold text-uppercase tracking-wider small">The Textile Waste Challenge</span>
+            <h2 class="display-6 fw-bold mt-2">Why EcoThreads?</h2>
+            <p class="text-muted">Over 92 million tons of textile waste are generated globally every year, with less than 12% being recycled. EcoThreads builds the digital infrastructure for circular fashion.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="eco-card h-100 p-4 border-0 shadow-sm text-center">
+                    <div class="stat-icon-box icon-rose mx-auto mb-3">
+                        <i class="bi bi-trash3-fill"></i>
+                    </div>
+                    <h5 class="fw-bold">Landfill Accumulation</h5>
+                    <p class="text-muted small">Synthetic textiles take up to 200 years to decompose, releasing toxic microplastics and greenhouse gases into soil and groundwater.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="eco-card h-100 p-4 border-0 shadow-sm text-center">
+                    <div class="stat-icon-box icon-amber mx-auto mb-3">
+                        <i class="bi bi-diagram-3-fill"></i>
+                    </div>
+                    <h5 class="fw-bold">Fragmented Recyclers</h5>
+                    <p class="text-muted small">Recyclers and NGOs struggle to source sorted waste categories efficiently due to lack of a centralized digital marketplace.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="eco-card h-100 p-4 border-0 shadow-sm text-center">
+                    <div class="stat-icon-box icon-emerald mx-auto mb-3">
+                        <i class="bi bi-recycle"></i>
+                    </div>
+                    <h5 class="fw-bold">Untapped Circular Value</h5>
+                    <p class="text-muted small">Garments and fabric scraps can be reused, repaired, or upcycled into premium raw materials when matched intelligently.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section id="how-it-works" class="py-5 bg-light">
+    <div class="container py-4">
+        <div class="text-center max-w-700 mx-auto mb-5">
+            <span class="text-success fw-bold text-uppercase tracking-wider small">Seamless End-to-End Workflow</span>
+            <h2 class="display-6 fw-bold mt-2">How EcoThreads Works</h2>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="eco-card text-center p-4 h-100">
+                    <div class="badge bg-success rounded-circle fs-4 mb-3" style="width:50px; height:50px; line-height:36px;">1</div>
+                    <h5 class="fw-bold">Submit Waste</h5>
+                    <p class="text-muted small">Households & garment factories submit bulk textile waste batches with weight, category, and location.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="eco-card text-center p-4 h-100">
+                    <div class="badge bg-success rounded-circle fs-4 mb-3" style="width:50px; height:50px; line-height:36px;">2</div>
+                    <h5 class="fw-bold">AI Recycler Match</h5>
+                    <p class="text-muted small">Our algorithm evaluates material type, proximity, and capacity to recommend top 3 suitable recyclers/NGOs.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="eco-card text-center p-4 h-100">
+                    <div class="badge bg-success rounded-circle fs-4 mb-3" style="width:50px; height:50px; line-height:36px;">3</div>
+                    <h5 class="fw-bold">Pickup & Processing</h5>
+                    <p class="text-muted small">Accepted recyclers schedule doorstep pickup. Textile is logged as Reuse, Repair, or Recycle.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="eco-card text-center p-4 h-100">
+                    <div class="badge bg-success rounded-circle fs-4 mb-3" style="width:50px; height:50px; line-height:36px;">4</div>
+                    <h5 class="fw-bold">Earn Rewards</h5>
+                    <p class="text-muted small">Users earn green reward points (+10 submission, +20 collection) and track environmental impact metrics.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- AI Innovations Section -->
+<section id="ai-tech" class="py-5 bg-white">
+    <div class="container py-4">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <span class="text-success fw-bold text-uppercase tracking-wider small">Core Platform Innovation</span>
+                <h2 class="display-6 fw-bold mt-2">Driven by 3 AI Modules</h2>
+                
+                <div class="d-flex gap-3 mb-4 mt-4">
+                    <div class="stat-icon-box icon-emerald flex-shrink-0">
+                        <i class="bi bi-cpu"></i>
+                    </div>
+                    <div>
+                        <h5 class="fw-bold m-0">1. Smart Recycler Matching</h5>
+                        <p class="text-muted small m-0">Multi-criteria scoring algorithm assessing material compatibility, location distance (km), and recycler capacity with clear explanation breakdown.</p>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-3 mb-4">
+                    <div class="stat-icon-box icon-blue flex-shrink-0">
+                        <i class="bi bi-graph-up-arrow"></i>
+                    </div>
+                    <div>
+                        <h5 class="fw-bold m-0">2. Smart Pickup Prediction</h5>
+                        <p class="text-muted small m-0">Logistics priority classifier (`HIGH`, `MEDIUM`, `LOW`) analyzing submission density and pending requests to optimize truck routes.</p>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-3 mb-4">
+                    <div class="stat-icon-box icon-purple flex-shrink-0">
+                        <i class="bi bi-pie-chart-fill"></i>
+                    </div>
+                    <div>
+                        <h5 class="fw-bold m-0">3. AI Waste Analytics</h5>
+                        <p class="text-muted small m-0">Interactive Chart.js visualizations and automated natural language insight generation for administrators.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="eco-card bg-light p-4 rounded-4 border-0">
+                    <h5 class="fw-bold text-success mb-3"><i class="bi bi-shield-check me-2"></i>Circular Processing Breakdown</h5>
+                    <p class="text-muted small">Every kilogram of collected textile waste is classified by recyclers into three sustainable channels:</p>
+
+                    <div class="p-3 bg-white rounded-3 mb-3 border">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <span class="fw-bold text-success"><i class="bi bi-arrow-repeat me-2"></i>Reuse</span>
+                            <span class="badge bg-success-subtle text-success">Good Condition</span>
+                        </div>
+                        <div class="small text-muted mt-1">Donated via NGO partners to communities in need.</div>
+                    </div>
+
+                    <div class="p-3 bg-white rounded-3 mb-3 border">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <span class="fw-bold text-primary"><i class="bi bi-tools me-2"></i>Repair</span>
+                            <span class="badge bg-primary-subtle text-primary">Upcycling Unit</span>
+                        </div>
+                        <div class="small text-muted mt-1">Mended or restyled into valuable artisanal textile goods.</div>
+                    </div>
+
+                    <div class="p-3 bg-white rounded-3 border">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <span class="fw-bold text-warning"><i class="bi bi-gear-wide-connected me-2"></i>Recycle</span>
+                            <span class="badge bg-warning-subtle text-warning">Industrial Recycler</span>
+                        </div>
+                        <div class="small text-muted mt-1">Shredded and respun into secondary raw yarn fiber.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action Banner -->
+<section class="py-5 bg-success text-white">
+    <div class="container text-center py-4">
+        <h2 class="display-6 fw-bold mb-3">Ready to transform textile waste?</h2>
+        <p class="fs-5 opacity-90 mb-4 max-w-700 mx-auto">Join EcoThreads today as a household user, garment manufacturing unit, recycler, or NGO.</p>
+        <div class="d-flex justify-content-center gap-3">
+            <a href="{{ url_for('auth.register') }}" class="btn btn-light text-success btn-lg rounded-pill px-4 fw-bold">Create Free Account</a>
+            <a href="{{ url_for('auth.login') }}" class="btn btn-outline-light btn-lg rounded-pill px-4">Portal Login</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

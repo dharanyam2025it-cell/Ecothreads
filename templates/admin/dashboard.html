@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+
+{% block page_title %}System Administration Dashboard{% endblock %}
+
+{% block content %}
+<!-- KPI Summary Cards -->
+<div class="row g-4 mb-4">
+    <div class="col-xl-3 col-md-6">
+        <div class="eco-card d-flex align-items-center gap-3">
+            <div class="stat-icon-box icon-emerald">
+                <i class="bi bi-people-fill"></i>
+            </div>
+            <div>
+                <div class="stat-value">{{ total_users }}</div>
+                <div class="stat-label">Registered Users</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+        <div class="eco-card d-flex align-items-center gap-3">
+            <div class="stat-icon-box icon-blue">
+                <i class="bi bi-building-check"></i>
+            </div>
+            <div>
+                <div class="stat-value">{{ total_recyclers }} <span class="fs-6 text-muted">({{ pending_recyclers }} pending)</span></div>
+                <div class="stat-label">Active Recyclers / NGOs</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+        <div class="eco-card d-flex align-items-center gap-3">
+            <div class="stat-icon-box icon-amber">
+                <i class="bi bi-boxes"></i>
+            </div>
+            <div>
+                <div class="stat-value">{{ total_waste_kg }} kg</div>
+                <div class="stat-label">Total Waste Submitted</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+        <div class="eco-card d-flex align-items-center gap-3">
+            <div class="stat-icon-box icon-purple">
+                <i class="bi bi-truck"></i>
+            </div>
+            <div>
+                <div class="stat-value">{{ collected_kg }} kg</div>
+                <div class="stat-label">Collected & Diverted</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <!-- Processing Breakdown Split -->
+    <div class="col-md-4">
+        <div class="eco-card text-center p-3">
+            <div class="text-success fw-bold fs-4">{{ recycled_kg }} kg</div>
+            <div class="text-muted small">Total Recycled</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="eco-card text-center p-3">
+            <div class="text-primary fw-bold fs-4">{{ reused_kg }} kg</div>
+            <div class="text-muted small">Total Reused</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="eco-card text-center p-3">
+            <div class="text-warning fw-bold fs-4">{{ repaired_kg }} kg</div>
+            <div class="text-muted small">Total Repaired</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Recent System Submissions -->
+    <div class="col-lg-7">
+        <div class="eco-card h-100 p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold text-success m-0"><i class="bi bi-boxes me-2"></i>Global Waste Submissions</h5>
+                <a href="{{ url_for('admin.waste') }}" class="btn btn-sm btn-outline-success">View All Records</a>
+            </div>
+
+            {% if recent_submissions %}
+            <div class="table-responsive">
+                <table class="table table-eco">
+                    <thead>
+                        <tr>
+                            <th>Waste ID</th>
+                            <th>Category</th>
+                            <th>Weight</th>
+                            <th>Location</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for sub in recent_submissions %}
+                        <tr>
+                            <td class="fw-bold text-dark">{{ sub.waste_id }}</td>
+                            <td>{{ sub.category }}</td>
+                            <td>{{ sub.weight }} kg</td>
+                            <td>{{ sub.location }}</td>
+                            <td><span class="badge badge-eco badge-success">{{ sub.status }}</span></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="text-center py-4 text-muted">No waste records available.</div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- AI Smart Pickup Prediction Teaser -->
+    <div class="col-lg-5">
+        <div class="eco-card h-100 p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold text-dark m-0"><i class="bi bi-cpu-fill text-success me-2"></i>Smart Pickup Priority</h5>
+                <a href="{{ url_for('admin.predictions') }}" class="btn btn-sm btn-eco-secondary">Full Predictions</a>
+            </div>
+
+            <div class="d-flex flex-column gap-3">
+                {% for pred in top_predictions %}
+                <div class="p-3 bg-light rounded-3 border">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <span class="fw-bold text-dark fs-6">{{ pred.region }} Hub</span>
+                        <span class="badge {{ pred.badge_class }}">{{ pred.priority }} Priority</span>
+                    </div>
+                    <div class="small text-muted mt-1">
+                        <b>{{ pred.pending_requests }}</b> pending requests • <b>{{ pred.total_kg }} kg</b> total volume
+                    </div>
+                    <div class="small text-success mt-2">
+                        <i class="bi bi-info-circle-fill me-1"></i> {{ pred.recommendation }}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

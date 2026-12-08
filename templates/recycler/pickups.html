@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block page_title %}Pickup Logistics & Processing Management{% endblock %}
+
+{% block content %}
+<div class="eco-card p-4">
+    <h4 class="fw-bold text-success mb-4"><i class="bi bi-truck me-2"></i>My Pickup Requests & Logistics</h4>
+
+    {% if pickups %}
+    <div class="table-responsive">
+        <table class="table table-eco">
+            <thead>
+                <tr>
+                    <th>Waste ID</th>
+                    <th>Category & Weight</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                    <th>Scheduled Date</th>
+                    <th>Logistics Controls</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in pickups %}
+                {% set p = item.pickup %}
+                {% set w = item.waste %}
+                <tr>
+                    <td class="fw-bold text-dark">{{ p.waste_id }}</td>
+                    <td>
+                        <div class="fw-semibold">{{ w.category if w else 'Textile Waste' }}</div>
+                        <div class="small text-muted">{{ w.weight if w else '' }} kg • {{ w.condition if w else '' }}</div>
+                    </td>
+                    <td>{{ w.location if w else 'Tiruppur' }}</td>
+                    <td>
+                        {% if p.status == 'Requested' %}<span class="badge badge-eco badge-submitted">Requested</span>
+                        {% elif p.status == 'Accepted' %}<span class="badge badge-eco badge-matched">Accepted</span>
+                        {% elif p.status == 'Pickup Scheduled' %}<span class="badge badge-eco badge-scheduled">Scheduled</span>
+                        {% elif p.status == 'Completed' %}<span class="badge badge-eco badge-processed">Completed ({{ p.processing_type }})</span>
+                        {% else %}<span class="badge badge-eco badge-pending">{{ p.status }}</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <span class="small text-dark fw-bold">{{ p.scheduled_date or 'Not Scheduled' }}</span>
+                    </td>
+                    <td>
+                        {% if p.status in ['Requested', 'Accepted'] %}
+                        <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#scheduleModal{{ loop.index }}">
+                            <i class="bi bi-calendar-plus me-1"></i> Schedule Pickup
+                        </button>
+                        
+                        <!-- Schedule Modal -->
+                        <div class="modal fade" id="scheduleModal{{ loop.index }}" tabindex="-1">
+                            <div class="modal-dialog">
+                                <form action="{{ url_for('recycler.schedule_pickup', waste_id=p.waste_id) }}" method="POST">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title fw-bold text-success">Schedule Pickup: {{ p.waste_id }}</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+                                        <div class="modal-body text-start">
+                                            <div class="mb-3">
+                                                <label class="form-label fw-semibold">Pickup Date</label>
+                                                <input type="date" name="scheduled_date" class="form-control rounded-3" required>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label fw-semibold">Driver / Route Notes</label>
+                                                <input type="text" name="notes" class="form-control rounded-3" placeholder="e.g., Driver: Ramesh (+91 9876500111)">
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="submit" class="btn btn-eco-primary">Confirm Schedule</button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        {% elif p.status == 'Pickup Scheduled' %}
+                        <button type="button" class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#collectModal{{ loop.index }}">
+                            <i class="bi bi-check-circle-fill me-1"></i> Mark Collected
+                        </button>
+
+                        <!-- Collect Modal -->
+                        <div class="modal fade" id="collectModal{{ loop.index }}" tabindex="-1">
+                            <div class="modal-dialog">
+                                <form action="{{ url_for('recycler.mark_collected', waste_id=p.waste_id) }}" method="POST">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title fw-bold text-success">Complete Collection: {{ p.waste_id }}</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+                                        <div class="modal-body text-start">
+                                            <div class="mb-3">
+                                                <label class="form-label fw-semibold">Final Processing Outcome</label>
+                                                <select name="processing_type" class="form-select rounded-3" required>
+                                                    <option value="Recycle">Recycle (Shred into raw fiber)</option>
+                                                    <option value="Reuse">Reuse (Garment donation via NGO)</option>
+                                                    <option value="Repair">Repair / Upcycle (Upcycling unit creation)</option>
+                                                </select>
+                                            </div>
+                                            <div class="alert alert-success small">
+                                                <i class="bi bi-gift-fill me-1"></i> Completing collection awards <b>+20 Reward Points</b> to the user!
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="submit" class="btn btn-success">Complete Collection & Award Points</button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        {% else %}
+                        <span class="text-success small fw-bold"><i class="bi bi-check-all fs-5 me-1"></i> {{ p.processing_type }}</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+        <i class="bi bi-truck fs-1 text-muted opacity-50 mb-2"></i>
+        <h5>No Pickup Requests Yet</h5>
+        <p class="text-muted small">Accept waste requests from the Marketplace to view logistics tasks.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

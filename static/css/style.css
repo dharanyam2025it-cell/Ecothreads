@@ -1,0 +1,374 @@
+/* EcoThreads Master Styling - Sustainability Green Theme */
+
+:root {
+    --primary-dark: #081c15;
+    --primary-forest: #1b4332;
+    --primary-emerald: #2d6a4f;
+    --primary-sage: #40916c;
+    --primary-mint: #52b788;
+    --accent-light: #74c69d;
+    --accent-soft: #95d5b2;
+    --accent-pale: #d8f3dc;
+    --bg-light: #f4f9f6;
+    --card-bg: #ffffff;
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+    --sidebar-width: 260px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+/* Layout Wrappers */
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar Navigation */
+.app-sidebar {
+    width: var(--sidebar-width);
+    background: linear-gradient(180deg, var(--primary-dark) 0%, var(--primary-forest) 100%);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1000;
+    transition: var(--transition);
+    box-shadow: 4px 0 15px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar-header {
+    padding: 1.5rem 1.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.sidebar-brand {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.sidebar-brand span {
+    color: var(--primary-mint);
+}
+
+.sidebar-nav {
+    padding: 1rem 0;
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+.nav-section-title {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent-light);
+    padding: 0.75rem 1.5rem 0.25rem;
+    font-weight: 600;
+}
+
+.nav-link-custom {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.75rem 1.5rem;
+    color: rgba(255, 255, 255, 0.75);
+    text-decoration: none;
+    font-weight: 500;
+    transition: var(--transition);
+    border-left: 4px solid transparent;
+}
+
+.nav-link-custom:hover, .nav-link-custom.active {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+    border-left-color: var(--primary-mint);
+}
+
+.nav-link-custom i {
+    font-size: 1.15rem;
+    width: 24px;
+    text-align: center;
+}
+
+.sidebar-footer {
+    padding: 1rem 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Main Content Area */
+.app-main {
+    margin-left: var(--sidebar-width);
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    transition: var(--transition);
+}
+
+.app-navbar {
+    height: 70px;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 900;
+}
+
+.main-content {
+    padding: 2rem;
+    flex-grow: 1;
+}
+
+/* Cards & Statistics */
+.eco-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    padding: 1.5rem;
+    transition: var(--transition);
+}
+
+.eco-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+}
+
+.stat-icon-box {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.icon-emerald { background: var(--accent-pale); color: var(--primary-forest); }
+.icon-blue { background: #e0f2fe; color: #0284c7; }
+.icon-amber { background: #fef3c7; color: #d97706; }
+.icon-purple { background: #f3e8ff; color: #9333ea; }
+.icon-rose { background: #ffe4e6; color: #e11d48; }
+
+.stat-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    line-height: 1.2;
+}
+
+.stat-label {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* Status Badges */
+.badge-eco {
+    padding: 0.4em 0.8em;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.badge-submitted { background-color: #e0f2fe; color: #0369a1; }
+.badge-matched { background-color: #fef3c7; color: #b45309; }
+.badge-scheduled { background-color: #e0e7ff; color: #4338ca; }
+.badge-collected { background-color: var(--accent-pale); color: var(--primary-forest); }
+.badge-processed { background-color: #dcfce7; color: #15803d; }
+.badge-pending { background-color: #fee2e2; color: #b91c1c; }
+
+/* Buttons */
+.btn-eco-primary {
+    background: linear-gradient(135deg, var(--primary-forest) 0%, var(--primary-emerald) 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 0.65rem 1.4rem;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.btn-eco-primary:hover {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-forest) 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(45, 106, 79, 0.3);
+}
+
+.btn-eco-secondary {
+    background: var(--accent-pale);
+    color: var(--primary-forest);
+    border: none;
+    border-radius: 10px;
+    padding: 0.65rem 1.4rem;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.btn-eco-secondary:hover {
+    background: var(--accent-soft);
+    color: var(--primary-dark);
+}
+
+/* Hero Section Landing */
+.hero-section {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-forest) 60%, var(--primary-emerald) 100%);
+    color: #ffffff;
+    padding: 6rem 2rem 5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: radial-gradient(circle at 80% 20%, rgba(82, 183, 136, 0.15) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+/* AI Recommendation Box */
+.ai-recommend-card {
+    border: 2px solid var(--primary-mint);
+    background: linear-gradient(180deg, #f4fdf8 0%, #ffffff 100%);
+    border-radius: 16px;
+    padding: 1.25rem;
+    position: relative;
+}
+
+.ai-badge {
+    background: var(--primary-emerald);
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    letter-spacing: 0.05em;
+}
+
+/* Stepper Progress Bar */
+.stepper-wrapper {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+.stepper-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 40px;
+    right: 40px;
+    height: 3px;
+    background: #e5e7eb;
+    z-index: 1;
+}
+
+.step-item {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.step-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 3px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.step-item.active .step-circle {
+    background: var(--primary-emerald);
+    border-color: var(--primary-emerald);
+    color: #ffffff;
+}
+
+.step-item.completed .step-circle {
+    background: var(--primary-forest);
+    border-color: var(--primary-forest);
+    color: #ffffff;
+}
+
+.step-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-top: 0.5rem;
+    color: var(--text-muted);
+}
+
+.step-item.active .step-label, .step-item.completed .step-label {
+    color: var(--primary-dark);
+}
+
+/* Tables */
+.table-eco {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 0.5rem;
+}
+
+.table-eco th {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.table-eco td {
+    padding: 1rem;
+    background: #ffffff;
+    vertical-align: middle;
+}
+
+.table-eco tr td:first-child { border-radius: 12px 0 0 12px; }
+.table-eco tr td:last-child { border-radius: 0 12px 12px 0; }
+
+/* Responsive adjustments */
+@media (max-width: 991px) {
+    .app-sidebar {
+        margin-left: calc(-1 * var(--sidebar-width));
+    }
+    .app-sidebar.show {
+        margin-left: 0;
+    }
+    .app-main {
+        margin-left: 0;
+    }
+}

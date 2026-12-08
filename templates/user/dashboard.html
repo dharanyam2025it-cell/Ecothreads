@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+
+{% block page_title %}{% if 'Company' in session.get('user_type', '') or 'Garment' in session.get('user_type', '') %}Garment Company Dashboard{% else %}Household Waste Dashboard{% endif %}{% endblock %}
+
+{% block content %}
+<div class="row g-4 mb-4">
+    <div class="col-xl-3 col-md-6">
+        <div class="eco-card d-flex align-items-center gap-3">
+            <div class="stat-icon-box icon-emerald">
+                <i class="bi bi-box-seam-fill"></i>
+            </div>
+            <div>
+                <div class="stat-value">{{ total_submitted }} kg</div>
+                <div class="stat-label">Total Waste Submitted</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6">
+        <div class="eco-card d-flex align-items-center gap-3">
+            <div class="stat-icon-box icon-blue">
+                <i class="bi bi-truck"></i>
+            </div>
+            <div>
+                <div class="stat-value">{{ total_collected }} kg</div>
+                <div class="stat-label">Total Waste Collected</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+        <div class="eco-card d-flex align-items-center gap-3">
+            <div class="stat-icon-box icon-amber">
+                <i class="bi bi-clock-history"></i>
+            </div>
+            <div>
+                <div class="stat-value">{{ pending_count }}</div>
+                <div class="stat-label">Pending Pickups</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+        <div class="eco-card d-flex align-items-center gap-3">
+            <div class="stat-icon-box icon-purple">
+                <i class="bi bi-gift-fill"></i>
+            </div>
+            <div>
+                <div class="stat-value">{{ reward_points }}</div>
+                <div class="stat-label">Reward Points</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Recent Submissions Table -->
+    <div class="col-lg-8">
+        <div class="eco-card h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold text-success m-0"><i class="bi bi-clock-fill me-2"></i>Recent Waste Submissions</h5>
+                <a href="{{ url_for('user.submit_waste') }}" class="btn btn-eco-primary btn-sm">
+                    <i class="bi bi-plus-circle me-1"></i> Submit New Waste
+                </a>
+            </div>
+
+            {% if submissions %}
+            <div class="table-responsive">
+                <table class="table table-eco">
+                    <thead>
+                        <tr>
+                            <th>Waste ID</th>
+                            <th>Category</th>
+                            <th>Weight</th>
+                            <th>Status</th>
+                            <th>AI Recommendation</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for sub in submissions %}
+                        <tr>
+                            <td class="fw-bold text-dark">{{ sub.waste_id }}</td>
+                            <td>{{ sub.category }}</td>
+                            <td>{{ sub.weight }} kg</td>
+                            <td>
+                                {% if sub.status == 'Submitted' %}<span class="badge badge-eco badge-submitted">Submitted</span>
+                                {% elif sub.status == 'Recycler Matched' %}<span class="badge badge-eco badge-matched">AI Matched</span>
+                                {% elif sub.status == 'Pickup Scheduled' %}<span class="badge badge-eco badge-scheduled">Scheduled</span>
+                                {% elif sub.status == 'Collected' %}<span class="badge badge-eco badge-collected">Collected</span>
+                                {% elif sub.status == 'Processed' %}<span class="badge badge-eco badge-processed">Processed</span>
+                                {% else %}<span class="badge badge-eco badge-pending">{{ sub.status }}</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if sub.ai_recommendations %}
+                                    <div class="small fw-semibold text-success">
+                                        <i class="bi bi-cpu me-1"></i> {{ sub.ai_recommendations[0].name }} ({{ sub.ai_recommendations[0].match_score }}%)
+                                    </div>
+                                {% else %}
+                                    <span class="text-muted small">Matching...</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <a href="{{ url_for('user.waste_detail', waste_id=sub.waste_id) }}" class="btn btn-sm btn-outline-success">
+                                    Track <i class="bi bi-arrow-right"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="text-center py-5 text-muted">
+                <i class="bi bi-inbox fs-1 text-success opacity-50 mb-2"></i>
+                <p>No textile waste submissions yet.</p>
+                <a href="{{ url_for('user.submit_waste') }}" class="btn btn-eco-primary btn-sm">Submit First Waste Batch</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Quick AI Insight Widget -->
+    <div class="col-lg-4">
+        <div class="eco-card mb-4 bg-light border-0">
+            <h5 class="fw-bold text-success mb-3"><i class="bi bi-sparkles me-2"></i>AI Recycler Matching</h5>
+            <p class="small text-muted mb-3">When you submit textile waste, EcoThreads automatically calculates a Match Score based on material compatibility, distance, and capacity.</p>
+            <div class="ai-recommend-card">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <span class="ai-badge">AI Powered</span>
+                    <span class="text-success fw-bold small">Up to 98% Accuracy</span>
+                </div>
+                <div class="fw-bold text-dark mb-1">Top Recycler Recommendation</div>
+                <p class="small text-muted m-0">Recommends nearby certified recyclers or donation NGOs with detailed reasoning breakdowns.</p>
+            </div>
+        </div>
+
+        <div class="eco-card">
+            <h5 class="fw-bold text-dark mb-3"><i class="bi bi-trophy-fill text-warning me-2"></i>Eco Rewards Tier</h5>
+            <div class="p-3 bg-success bg-opacity-10 rounded-3 border border-success border-opacity-25 text-center">
+                <div class="fs-4 fw-bold text-success">{{ reward_points }} Points</div>
+                <div class="small text-muted mt-1">Tier: <b class="text-dark">Green Pioneer 🌿</b></div>
+                <div class="progress mt-3" style="height: 8px;">
+                    <div class="progress-bar bg-success" role="progressbar" style="width: {{ (reward_points / 200 * 100)|int }}%"></div>
+                </div>
+                <div class="small text-muted mt-2">Earn 200 points to unlock Master Recycler badge!</div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
